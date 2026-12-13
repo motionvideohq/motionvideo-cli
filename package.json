@@ -1,0 +1,27 @@
+{
+  "name": "motionvideo",
+  "version": "0.1.0",
+  "description": "Search MotionVideo, read original prompts and prepare credited remix briefs from the terminal.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://motionvideo.xyz",
+  "repository": { "type": "git", "url": "git+https://github.com/motionvideohq/motionvideo-cli.git" },
+  "bugs": { "url": "https://github.com/motionvideohq/motionvideo-cli/issues" },
+  "keywords": ["motionvideo", "cli", "motion-design", "prompts"],
+  "bin": { "motionvideo": "./dist/run.js" },
+  "files": ["dist/run.js"],
+  "engines": { "node": ">=22.12.0" },
+  "packageManager": "bun@1.4.0",
+  "scripts": {
+    "dev": "bun src/run.ts",
+    "start": "node dist/run.js",
+    "build": "bun build src/run.ts --target=node --outfile=dist/run.js && chmod +x dist/run.js",
+    "typecheck": "tsc --noEmit",
+    "test": "bun run build && node --test tests/*.test.mjs",
+    "prepack": "bun run build >&2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^6.0.0"
+  }
+}
